@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from PIL import ImageChops
 from collectors.volcengine_collector import subscription_from_evidence
-from dashboard_data import normalize_provider, ROOT
+from dashboard.dashboard_data import normalize_provider, ROOT
 from jsonschema import Draft202012Validator, FormatChecker
 from renderer.codex_title import credit_display
 from renderer.config import RenderConfig

@@ -1,6 +1,6 @@
 """Read existing files only; never starts collectors or contacts APIs."""
 import argparse
-from dashboard_data import ROOT, atomic_json, merge_sources
+from dashboard.dashboard_data import ROOT, atomic_json, merge_sources
 
 
 def main():

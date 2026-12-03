@@ -16,10 +16,11 @@ import subprocess
 import sys
 import threading
 import time
-from codex_errors import CodexQueryError, classify_error
+from collectors.codex_errors import CodexQueryError, classify_error
+from core.paths import ROOT
 
 TIMEOUT_SECONDS = 30
-OUTFILE = Path(__file__).resolve().with_name("codex_quota.json")
+OUTFILE = ROOT / "codex_quota.json"
 
 
 def run_codex_command():

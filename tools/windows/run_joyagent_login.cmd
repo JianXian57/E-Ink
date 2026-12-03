@@ -2,7 +2,7 @@
 rem JoyAgent 手动登录引导（首次使用/登录过期时运行一次即可）
 chcp 65001 >nul
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
 if not exist ".venv\Scripts\python.exe" (
     echo [初始化] 首次运行，创建虚拟环境并安装依赖...
@@ -15,7 +15,7 @@ if not exist ".venv\Scripts\python.exe" (
     if errorlevel 1 goto :err
 )
 
-".venv\Scripts\python.exe" collect_all.py --joyagent-login
+".venv\Scripts\python.exe" -m collectors.collect_all --joyagent-login
 echo.
 pause
 exit /b 0

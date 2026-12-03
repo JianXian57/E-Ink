@@ -6,8 +6,8 @@ from pathlib import Path
 import subprocess
 import sqlite3
 
-from dashboard_data import ROOT, atomic_json, read_document
-from atomic_files import atomic_bytes
+from dashboard.dashboard_data import ROOT, atomic_json, read_document
+from core.atomic_files import atomic_bytes
 
 
 def profile_metadata(profile):
@@ -46,7 +46,7 @@ def _windows_notice():
         "$notice=New-Object System.Windows.Forms.NotifyIcon; "
         "$notice.Icon=[System.Drawing.SystemIcons]::Information; $notice.Visible=$true; "
         "$notice.ShowBalloonTip(10000,'AI E-ink: JoyAgent login required',"
-        "'Open run_joyagent_login.cmd in your dashboard project. Other providers continue updating.',"
+        "'Open tools/windows/run_joyagent_login.cmd in your dashboard project. Other providers continue updating.',"
         "[System.Windows.Forms.ToolTipIcon]::Info); "
         "$until=[DateTime]::UtcNow.AddSeconds(12); "
         "while([DateTime]::UtcNow -lt $until){[System.Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 200}; "
@@ -63,7 +63,7 @@ def _windows_notice():
 
 def record_session(result, diagnostics, profile, *, interactive=False, root=None, notify=None):
     """Caller holds the profile lock; atomically deduplicate across all entry points."""
-    from provider_registry import is_enabled
+    from core.provider_registry import is_enabled
     if not is_enabled('joyagent'):
         return
     root = Path(root or ROOT)
@@ -90,7 +90,7 @@ def record_session(result, diagnostics, profile, *, interactive=False, root=None
         atomic_bytes(reminder, (
             "JoyAgent 需要手动登录 / JoyAgent login required\n"
             f"首次发现：{at}\n"
-            "请双击项目中的 run_joyagent_login.cmd，在唯一的浏览器窗口完成官方验证。\n"
+            "请双击项目中的 tools/windows/run_joyagent_login.cmd，在浏览器窗口完成官方验证。\n"
             "请勿提供或复制验证码、Cookie、Token；勿删除原浏览器 Profile。\n"
             "其他四个平台继续按原规则更新；失效的 JoyAgent 积分显示 --，不冒充实时数据。\n"
             "恢复成功后此提醒会自动移除。\n"

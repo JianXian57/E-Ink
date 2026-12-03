@@ -4,10 +4,10 @@ import json
 import io
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
-from dashboard_data import ROOT, atomic_json, read_document
+from dashboard.dashboard_data import ROOT, atomic_json, read_document
 from renderer.config import RenderConfig
 from renderer.render_dashboard import TEMPLATES, render_dashboard
-from device_state import STATE_PATH, read_device_state
+from dashboard.device_state import STATE_PATH, read_device_state
 
 
 def render_file(input_path=ROOT / "data/merged_dashboard_data.json", output_path=ROOT / "output/dashboard.png",
@@ -24,7 +24,7 @@ def render_file(input_path=ROOT / "data/merged_dashboard_data.json", output_path
                                      subscription_state=subscription_state)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    from atomic_files import atomic_bytes
+    from core.atomic_files import atomic_bytes
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     atomic_bytes(output_path, buffer.getvalue())

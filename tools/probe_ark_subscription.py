@@ -5,7 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from collectors.volcengine_collector import collect_subscription, SUBSCRIPTION_PATH
-from dashboard_data import atomic_json
+from dashboard.dashboard_data import atomic_json
 
 if __name__ == "__main__":
     result = collect_subscription()

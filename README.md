@@ -27,27 +27,34 @@ Copy-Item config.example.env .env
 在 `.env` 填入启用来源的密钥。Codex 先用 CLI 登录。Halion 首次运行下列命令，在打开的独立 Chrome 窗口里手动完成登录：
 
 ```powershell
-.\.venv\Scripts\python.exe collect_all.py --halion-login
+.\.venv\Scripts\python.exe -m collectors.collect_all --halion-login
 ```
 
 ## 运行
 
 ```powershell
 # 查询实时数据并生成 output/dashboard.png
-.\.venv\Scripts\python.exe automation.py --dry-run
+.\dashboard.cmd preview
 
 # 直接从已有本地数据重新渲染
-.\.venv\Scripts\python.exe merge_data.py
-.\.venv\Scripts\python.exe render.py
+.\.venv\Scripts\python.exe -m dashboard.merge_data
+.\.venv\Scripts\python.exe -m renderer.cli
 ```
 
 要使用蓝牙，将 [设备配置示例](sender/device_config.example.json) 复制为 `sender/device_config.json`，填入实际蓝牙名称和地址。当前发送器支持已验证的 `v1.10-gr5513` 固件和 `0x16` SSD1683 驱动，保持配置中的 `write_enabled: false`。单次传图使用下列入口，设备回执表示已接受刷新请求，屏幕显示需通过目视确认。
 
 ```powershell
-.\.venv\Scripts\python.exe send_image.py output/dashboard.png --allow-once
+.\.venv\Scripts\python.exe -m sender.send_image output/dashboard.png --allow-once
 ```
 
 定时更新、任务管理和日志见 [Windows 自动更新](AUTOMATION.md)。设备协议和本地测试见 [BLE 发送](sender/README.md)。
+
+## 目录结构
+
+- 根目录的 `dashboard.cmd` 是手动入口，支持 `once`、`force`、`preview` 和 `status`。定时任务使用 `automation.py`。
+- `scheduler/` 管理更新判断和本地历史，`collectors/` 管理采集器和单源查询。
+- `dashboard/` 负责数据合并和校验，`renderer/` 负责生成图片，`sender/` 负责蓝牙传图。
+- `core/` 存放共享配置和文件工具，`tools/windows/` 存放低频 Windows 脚本。
 
 ## 测试
 

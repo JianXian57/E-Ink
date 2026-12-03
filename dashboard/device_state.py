@@ -3,7 +3,9 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
-STATE_PATH = Path(__file__).resolve().parent / "data/device_state.json"
+from core.paths import ROOT
+
+STATE_PATH = ROOT / "data/device_state.json"
 DEFAULT_MAX_AGE_SECONDS = 6 * 3600
 
 

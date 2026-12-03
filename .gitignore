@@ -23,7 +23,7 @@ __pycache__/
 /INCREMENTAL.md
 /RECOVERY.md
 /SUBSCRIPTIONS.md
-/cleanup_after_handoff.cmd
+/tools/windows/cleanup_after_handoff.cmd.txt
 /handoff_checksums.json
 /sender/browser/
 /sender/protocol_evidence.md

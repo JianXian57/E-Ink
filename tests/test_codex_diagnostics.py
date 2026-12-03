@@ -4,7 +4,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from automation import codex_query_diagnostic
+from scheduler.runner import codex_query_diagnostic
 
 
 class DiagnosticTests(unittest.TestCase):

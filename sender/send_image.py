@@ -68,8 +68,8 @@ def main():
         if args.dashboard or args.image.resolve() == (ROOT / "output/dashboard.png").resolve():
             if args.image.resolve() != (ROOT / "output/dashboard.png").resolve():
                 raise ValueError("--dashboard requires output/dashboard.png")
-            from check_dashboard import validate_dashboard
-            from render import render_file
+            from dashboard.check_dashboard import validate_dashboard
+            from renderer.cli import render_file
             if not validate_dashboard()["allowed"]:
                 raise ValueError("Dashboard display-field preflight blocked sending; no BLE operations")
 

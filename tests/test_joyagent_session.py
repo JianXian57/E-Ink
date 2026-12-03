@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from collectors import joyagent_collector as joy
-from joyagent_session import record_session
+from collectors.joyagent_session import record_session
 
 GOOD = {"code": 0, "data": {"pointsIssueRecordMap": {"test": 17.25}}}
 
@@ -142,14 +142,14 @@ class CollectorTests(unittest.TestCase):
 
 class PersistenceTests(unittest.TestCase):
     def setUp(self):
-        enabled = patch('provider_registry.is_enabled', return_value=True)
+        enabled = patch('core.provider_registry.is_enabled', return_value=True)
         enabled.start()
         self.addCleanup(enabled.stop)
 
     def test_metadata_does_not_read_cookie_values_or_localstorage_contents(self):
         import sqlite3
         from contextlib import closing
-        from joyagent_session import profile_metadata
+        from collectors.joyagent_session import profile_metadata
         with TemporaryDirectory() as temp:
             root=Path(temp);folder=root/'Default/Network';folder.mkdir(parents=True)
             with closing(sqlite3.connect(folder/'Cookies')) as db:
@@ -164,14 +164,14 @@ class PersistenceTests(unittest.TestCase):
             self.assertEqual(Path(joy.get_profile_dir()), (joy.PROJECT_ROOT/'data/joyagent_profile').resolve())
 
     def test_one_shared_lock_covers_manual_login_and_background_query(self):
-        from runtime_checks import profile_query_lock
+        from core.runtime_checks import profile_query_lock
         with TemporaryDirectory() as temp:
             profile = Path(temp)/'profile'; profile.mkdir()
             sentinel = profile/'cookie_sentinel'; sentinel.write_text('original')
             with patch.object(joy,'get_profile_dir',return_value=str(profile)), \
-                 patch('runtime_checks.require_user_context'), patch('runtime_checks.require_decryptable_profile'), \
-                 patch('joyagent_session.record_guard_failure'), \
-                 patch('runtime_checks.require_profile_idle'), patch.object(joy,'_collect_guarded') as inner:
+                 patch('core.runtime_checks.require_user_context'), patch('core.runtime_checks.require_decryptable_profile'), \
+                 patch('collectors.joyagent_session.record_guard_failure'), \
+                 patch('core.runtime_checks.require_profile_idle'), patch.object(joy,'_collect_guarded') as inner:
                 with profile_query_lock(profile):
                     self.assertEqual(joy.collect(interactive_login=True)['status'],'error')
                     self.assertEqual(joy.collect()['status'],'error')

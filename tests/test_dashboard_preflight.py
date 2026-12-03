@@ -3,9 +3,9 @@ import copy
 from datetime import timedelta
 import unittest
 
-from check_dashboard import check_dashboard
+from dashboard.check_dashboard import check_dashboard
 from tests.test_dashboard import NOW, snapshot_document
-from provider_registry import displayed_ids
+from core.provider_registry import displayed_ids
 
 
 def valid_data():

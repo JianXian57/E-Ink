@@ -3,8 +3,8 @@ import copy
 from datetime import timedelta
 import unittest
 
-from automation_rules import display_snapshot,decide_refresh
-from automation import load_config
+from scheduler.rules import display_snapshot,decide_refresh
+from scheduler.runner import load_config
 from tests.test_dashboard_preflight import valid_data
 from tests.test_dashboard import NOW
 from tests.test_automation import SUBSCRIPTION

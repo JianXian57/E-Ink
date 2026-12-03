@@ -1,6 +1,6 @@
 """Shared config-driven rows. No collector, browser, network or BLE dependency."""
 from decimal import Decimal, ROUND_HALF_UP
-from provider_registry import load_display, load_registry
+from core.provider_registry import load_display, load_registry
 from renderer.formatting import number, points, visible
 
 

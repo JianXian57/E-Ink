@@ -3,7 +3,7 @@ from renderer.calendar_utils import MONTHS, month_rows
 from renderer.formatting import local_time, money, percentage, points, visible
 from renderer.battery import draw_battery
 from renderer.codex_title import draw_codex_title
-from provider_registry import load_display
+from core.provider_registry import load_display
 from renderer.balance_rows import draw_balance_panel
 
 

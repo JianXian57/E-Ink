@@ -1,6 +1,6 @@
 """Offline scheduling, failure, atomicity and cross-process lock acceptance tests."""
 import copy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -11,10 +11,11 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from automation_rules import display_snapshot, decide_refresh
-import automation
-from atomic_files import atomic_bytes
-from dashboard_data import atomic_json, fingerprint, merge_sources
+from scheduler.rules import display_snapshot, decide_refresh
+from scheduler import runner as automation
+from scheduler.snapshot_archive import archive_data_snapshots
+from core.atomic_files import atomic_bytes
+from dashboard.dashboard_data import atomic_json, fingerprint, merge_sources
 from tests.test_dashboard import snapshot_document, NOW, FIXTURES
 
 CONFIG = automation.load_config()
@@ -103,6 +104,68 @@ class RuleTests(unittest.TestCase):
         self.assertFalse(decide_refresh(self.summary,None,CONFIG,NOW,last_attempt_at=(NOW-timedelta(seconds=1)).isoformat())["refresh"])
 
 
+class DataArchiveTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.now = datetime.fromisoformat("2026-12-04T12:00:00+08:00")
+
+    def snapshot(self, run_id, hours_ago, *, balance="12.34"):
+        path = self.root / "snapshots" / f"{run_id}.json"
+        atomic_json(path, {"summary": {"balance": balance}, "data": {}, "image_sha256": "f" * 64})
+        mtime = (self.now - timedelta(hours=hours_ago)).timestamp()
+        os.utime(path, (mtime, mtime))
+        return path
+
+    def archive(self, checkpoint=None):
+        return archive_data_snapshots(self.root, self.now, retention=timedelta(hours=24), checkpoint=checkpoint)
+
+    def test_groups_by_run_month_and_keeps_recent_and_checkpoint(self):
+        november = self.snapshot("20261130T235900-00000001", 85)
+        december = self.snapshot("20261201T000000-00000002", 84)
+        checkpoint = self.snapshot("20261202T123400-00000003", 47)
+        recent = self.snapshot("20261204T110000-00000004", 1)
+        expected = {p.stem: json.loads(p.read_bytes()) for p in (november, december)}
+
+        self.assertEqual(self.archive(str(checkpoint)), {"archived": 2, "months_written": 2, "errors": 0})
+        self.assertEqual({p.name for p in (self.root / "snapshots").iterdir()}, {checkpoint.name, recent.name})
+        archives = sorted((self.root / "snapshot_archive").iterdir())
+        self.assertEqual([p.name for p in archives], ["2026-11.jsonl", "2026-12.jsonl"])
+        records = [json.loads(p.read_bytes()) for p in archives]
+        self.assertEqual({row["run_id"]: row["snapshot"] for row in records}, expected)
+        self.assertEqual(records[0]["saved_at"], (self.now - timedelta(hours=85)).astimezone(timezone.utc).isoformat())
+
+    def test_recovered_source_deduplicates_and_conflicts_are_retained(self):
+        run = "20261130T235900-00000001"
+        source = self.snapshot(run, 85)
+        self.snapshot("20261204T110000-00000004", 1)
+        self.assertEqual(self.archive()["archived"], 1)
+        archive = self.root / "snapshot_archive" / "2026-11.jsonl"
+        contents = archive.read_bytes()
+
+        self.snapshot(run, 84)
+        self.assertEqual(self.archive(), {"archived": 1, "months_written": 0, "errors": 0})
+        self.assertFalse(source.exists())
+        self.assertEqual(archive.read_bytes(), contents)
+        self.snapshot(run, 83, balance="5")
+        self.assertEqual(self.archive(), {"archived": 0, "months_written": 0, "errors": 1})
+        self.assertTrue(source.exists())
+        self.assertEqual(archive.read_bytes(), contents)
+
+    def test_write_or_readback_failure_keeps_original_source(self):
+        source = self.snapshot("20261130T235900-00000001", 85)
+        self.snapshot("20261204T110000-00000004", 1)
+        original = source.read_bytes()
+
+        with patch("scheduler.snapshot_archive.atomic_bytes", side_effect=OSError("Disk full")):
+            self.assertEqual(self.archive(), {"archived": 0, "months_written": 0, "errors": 1})
+        self.assertEqual(source.read_bytes(), original)
+        with patch("scheduler.snapshot_archive.atomic_bytes", return_value=None):
+            self.assertEqual(self.archive()["errors"], 1)
+        self.assertEqual(source.read_bytes(), original)
+
+
 class RunnerTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory();self.root = Path(self.temp.name)
@@ -166,6 +229,11 @@ class RunnerTests(unittest.TestCase):
         other.write_bytes(b"reference")
         old_timestamp = sent_at.timestamp()
         now = sent_at + timedelta(hours=25)
+        checkpoint = self.root / record["snapshot"]
+        os.utime(checkpoint, (old_timestamp, old_timestamp))
+        older = checkpoint.with_name("20261001T120000-00000001.json")
+        older.write_bytes(checkpoint.read_bytes())
+        os.utime(older, (old_timestamp, old_timestamp))
         os.utime(image, (old_timestamp, old_timestamp))
         os.utime(other, (old_timestamp, old_timestamp))
         os.utime(recent, (now.timestamp(), now.timestamp()))
@@ -174,6 +242,9 @@ class RunnerTests(unittest.TestCase):
 
         self.assertEqual((code, report["status"]), (0, "preview"))
         self.assertEqual(report["image_snapshot_cleanup"]["removed"], 1)
+        self.assertEqual(report["data_snapshot_archive"]["archived"], 1)
+        self.assertTrue(checkpoint.exists())
+        self.assertFalse(older.exists())
         self.assertFalse(image.exists())
         self.assertTrue(recent.exists())
         self.assertTrue(other.exists())
@@ -305,7 +376,7 @@ class SafetyTests(unittest.TestCase):
     def test_interrupted_atomic_write_does_not_damage_previous_artifact(self):
         with TemporaryDirectory() as folder:
             path = Path(folder)/"image.png";path.write_bytes(b"old")
-            with patch("atomic_files.os.replace",side_effect=OSError("interrupted")):
+            with patch("core.atomic_files.os.replace",side_effect=OSError("interrupted")):
                 with self.assertRaises(OSError):atomic_bytes(path,b"new")
             self.assertEqual(path.read_bytes(),b"old")
             self.assertEqual(len(list(Path(folder).iterdir())),1)
@@ -313,7 +384,7 @@ class SafetyTests(unittest.TestCase):
     def test_lock_excludes_another_process_and_releases_normally(self):
         with TemporaryDirectory() as folder:
             path = Path(folder)/"task.lock"
-            code = "import sys;from automation import task_lock\ntry:\n with task_lock(sys.argv[1]): sys.exit(2)\nexcept BlockingIOError: sys.exit(0)"
+            code = "import sys;from scheduler.runner import task_lock\ntry:\n with task_lock(sys.argv[1]): sys.exit(2)\nexcept BlockingIOError: sys.exit(0)"
             with automation.task_lock(path):
                 child = subprocess.run([sys.executable,"-c",code,str(path)],capture_output=True)
                 self.assertEqual(child.returncode,0)

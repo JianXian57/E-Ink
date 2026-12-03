@@ -259,7 +259,7 @@ if __name__ == "__main__":  # 独立执行
 
     common.setup_logging()
     if "--subscription-only" in sys.argv:
-        from dashboard_data import atomic_json
+        from dashboard.dashboard_data import atomic_json
         subscription = collect_subscription()
         atomic_json(SUBSCRIPTION_PATH, subscription)
         print(json.dumps(subscription, ensure_ascii=False, indent=2))

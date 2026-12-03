@@ -12,10 +12,10 @@ import unittest
 from unittest.mock import Mock, patch
 
 from jsonschema import Draft202012Validator, FormatChecker
-import automation
-from automation_rules import display_snapshot, decide_refresh
-from dashboard_data import ROOT, atomic_json, fingerprint, merge_sources, normalize_provider
-from provider_registry import enabled_ids, load_registry, load_display, displayed_ids
+from scheduler import runner as automation
+from scheduler.rules import display_snapshot, decide_refresh
+from dashboard.dashboard_data import ROOT, atomic_json, fingerprint, merge_sources, normalize_provider
+from core.provider_registry import enabled_ids, load_registry, load_display, displayed_ids
 from renderer.balance_rows import row_value
 from renderer.render_dashboard import render_dashboard
 from collectors import gpteam_collector as gp, sheepapi_collector as sheep
@@ -99,18 +99,18 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual((config['query_interval_minutes'],config['minimum_refresh_minutes'],config['debounce_seconds'],config['send_retries']),(30,120,300,0))
 
     def test_registered_collector_and_auth_reference_are_used(self):
-        from provider_registry import collect_registered
+        from core.provider_registry import collect_registered
         registry=load_registry();registry['gpteam']['auth_ref']='env:ANOTHER_LOCAL_KEY'
-        with patch('provider_registry.load_registry',return_value=registry),patch.object(gp,'collect',return_value={'status':'not_configured'}) as collect:
+        with patch('core.provider_registry.load_registry',return_value=registry),patch.object(gp,'collect',return_value={'status':'not_configured'}) as collect:
             self.assertEqual(collect_registered('gpteam')['status'],'not_configured')
         collect.assert_called_once_with(api_key_env='ANOTHER_LOCAL_KEY')
 
     def test_default_batch_never_queries_retired_or_sends_notices(self):
-        import collect_all
+        from collectors import collect_all
         with TemporaryDirectory() as folder,patch.object(collect_all,'_collect_one',return_value={'status':'error'}) as collect,patch('collectors.common.load_env_file'),patch('collectors.common.setup_logging'),patch('sys.stdout',io.StringIO()):
             collect_all.main(['--output',str(Path(folder)/'usage.json')])
         self.assertEqual([c.args[0] for c in collect.call_args_list],[key for key in enabled_ids() if key!='codex'])
-        from joyagent_session import record_session
+        from collectors.joyagent_session import record_session
         with TemporaryDirectory() as folder:
             notify=Mock()
             record_session({'status':'auth_required'},[],Path(folder)/'profile',root=Path(folder),notify=notify)
@@ -143,9 +143,9 @@ class ConfigurationTests(unittest.TestCase):
             registry={'gpteam':{**load_registry()['gpteam'],'cache_ttl_minutes':1}}
             data=merge_sources(Path(folder)/'codex',path,Path(folder)/'none',registry=registry,now=NOW+timedelta(minutes=2))
             self.assertEqual(data['providers']['gpteam']['freshness'],'stale')
-        from check_dashboard import check_dashboard
+        from dashboard.check_dashboard import check_dashboard
         p=normalize_provider('gpteam',usage_raw(),now=NOW)
-        with patch('check_dashboard.load_registry',return_value=registry):
+        with patch('dashboard.check_dashboard.load_registry',return_value=registry):
             result=check_dashboard({'providers':{'gpteam':p}},now=NOW+timedelta(minutes=2))
         self.assertFalse(result['allowed'])
 
@@ -207,7 +207,7 @@ class ConfigurationTests(unittest.TestCase):
         registry['deepseek']['important_change']='100'
         data=snapshot_document();previous={'at':NOW.isoformat(),'summary':display_snapshot(data,{},NOW)}
         changed=copy.deepcopy(data);changed['providers']['deepseek']['available_balance']='15'
-        with patch('automation_rules.load_registry',return_value=registry):
+        with patch('scheduler.rules.load_registry',return_value=registry):
             self.assertFalse(decide_refresh(display_snapshot(changed,{},NOW),previous,config,NOW+timedelta(minutes=30))['refresh'])
         for entry in registry.values():entry['query_interval_minutes']=60
         with TemporaryDirectory() as folder,patch.object(automation,'ROOT',Path(folder)),patch.object(automation,'load_registry',return_value=registry),patch.object(automation,'STATE_DIR',Path(folder)/'data/automation'),patch.object(automation,'_run',side_effect=AssertionError('Recent query must be reused')):

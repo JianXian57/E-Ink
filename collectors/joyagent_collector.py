@@ -316,8 +316,8 @@ def _userinfo_authenticated(payload):
 
 def collect(*, interactive_login: bool = False) -> dict:
     """One shared profile guard covers scheduler, manual login and direct callers."""
-    from runtime_checks import require_user_context, require_decryptable_profile, require_profile_idle, profile_query_lock
-    from joyagent_session import record_session, record_guard_failure, profile_metadata
+    from core.runtime_checks import require_user_context, require_decryptable_profile, require_profile_idle, profile_query_lock
+    from collectors.joyagent_session import record_session, record_guard_failure, profile_metadata
     result = make_provider_result("points", STATUS_ERROR)
     result.update(remaining_points=None, expiring_points=[], source=None)
     diagnostics = []
@@ -441,7 +441,7 @@ def _collect_guarded(*, interactive_login: bool = False, diagnostics: list) -> d
         # ---- 接口异常时的兜底与归因 ----
         if kind in {"auth_required", "verification_required"}:
             result["status"] = STATUS_AUTH_REQUIRED
-            result["error_detail"] = f"JoyAgent {kind}; 请执行 run_joyagent_login.cmd 完成官方验证。"
+            result["error_detail"] = f"JoyAgent {kind}; 请执行 tools/windows/run_joyagent_login.cmd 完成官方验证。"
             return result
 
         # DOM 兜底仅限"确认已登录"场景：顶部导航"数字 购买积分"

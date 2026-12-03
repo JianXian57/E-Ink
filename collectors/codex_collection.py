@@ -4,14 +4,14 @@ import subprocess
 import time
 from pathlib import Path
 
-from codex_errors import MARKER, process_failure
-from dashboard_data import read_document
+from collectors.codex_errors import MARKER, process_failure
+from dashboard.dashboard_data import read_document
 
 NETWORK_RETRIES = 2
 BACKOFF_SECONDS = (1, 2)
 CHILD_CODE = (
-    "import sys,json;from pathlib import Path;import codex_quota_probe as p;"
-    "from codex_errors import classify_error,MARKER;p.OUTFILE=Path(sys.argv[1])\n"
+    "import sys,json;from pathlib import Path;from collectors import codex_quota_probe as p;"
+    "from collectors.codex_errors import classify_error,MARKER;p.OUTFILE=Path(sys.argv[1])\n"
     "try:p.main()\n"
     "except Exception as exc:\n"
     " print(MARKER+json.dumps(classify_error(exc)),file=sys.stderr);sys.exit(1)"

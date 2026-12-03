@@ -9,7 +9,7 @@ from pathlib import Path
 import time
 
 from bleak import BleakClient
-from device_state import read_device_state, save_battery_observation
+from dashboard.device_state import read_device_state, save_battery_observation
 from sender.ble_probe import discover_candidates, select_candidate
 from sender.common import ROOT, now_iso, write_json
 from sender.image_encoder import WIDTH, HEIGHT, encode_png

@@ -1,5 +1,5 @@
 """Coarse, provisional voltage-band icon. Never an estimated capacity percent."""
-from device_state import battery_status
+from dashboard.device_state import battery_status
 
 
 def battery_band(device_state, config, now):

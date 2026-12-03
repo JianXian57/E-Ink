@@ -11,7 +11,7 @@ Sender 独立读取已有 PNG，不查询额度、不合并数据、不渲染模
 .\.venv\Scripts\python.exe -m pip install -r sender/requirements.txt
 .\.venv\Scripts\python.exe -m sender.ble_probe
 .\.venv\Scripts\python.exe -m sender.image_encoder output/dashboard.png
-.\.venv\Scripts\python.exe send_image.py output/dashboard.png --dry-run
+.\.venv\Scripts\python.exe -m sender.send_image output/dashboard.png --dry-run
 .\.venv\Scripts\python.exe -m unittest sender.test_sender sender.test_golden_trace -v
 .\.venv\Scripts\python.exe -m sender.golden_trace
 ```
@@ -37,7 +37,7 @@ Sender 独立读取已有 PNG，不查询额度、不合并数据、不渲染模
 首次实机传图须经用户确认。推荐使用一次性授权，不修改配置文件中的 `write_enabled: false`：
 
 ```powershell
-.\.venv\Scripts\python.exe send_image.py output/dashboard.png --allow-once
+.\.venv\Scripts\python.exe -m sender.send_image output/dashboard.png --allow-once
 ```
 
 `--allow-once` 只在本次调用的内存副本中开启写入，强制连接重试次数为0，成功或失败均撤销。
@@ -47,12 +47,12 @@ Sender 独立读取已有 PNG，不查询额度、不合并数据、不渲染模
 以下常规入口仍服从配置文件写保护；只有已明确启用长期写入配置时才会实际发送：
 
 ```powershell
-.\.venv\Scripts\python.exe send_image.py output/dashboard.png
+.\.venv\Scripts\python.exe -m sender.send_image output/dashboard.png
 # 可选，仅重试尚未发出应用命令的连接阶段：
-.\.venv\Scripts\python.exe send_image.py output/dashboard.png --connect-timeout 25 --connect-retries 1
+.\.venv\Scripts\python.exe -m sender.send_image output/dashboard.png --connect-timeout 25 --connect-retries 1
 ```
 
-已经激活虚拟环境时，等价入口为 `python send_image.py output/dashboard.png`。
+已经激活虚拟环境时，等价入口为 `python -m sender.send_image output/dashboard.png`。
 运行前请退出卖家网页的蓝牙连接，唤醒价签，保持在电脑附近。
 Windows 蓝牙权限与实际 Windows 用户会影响可用性，受限沙箱的探测失败不代表设备故障。
 任意工作目录调用脚本时，配置与报告基于项目路径解析；图片参数按调用者指定的路径解析。
@@ -102,7 +102,7 @@ RLE 包不拆开编码记录；默认每包最多242压缩字节（含命令和f
 `ble_probe.py` 负责只读及可选被动通知探测；`image_encoder.py` 负责纯本地位平面与 RLE 校验导出；
 `rle_codec.py` 负责独立的有界压缩、解压和记录边界分包；
 `protocol_adapter.py` 负责已核对协议、通知解析与卖家授权；`ble_sender.py` 负责单次 BLE 生命周期；
-根目录 `send_image.py` 为命令入口；`common.py` 只提供 Sender 路径和报告写入；
+`python -m sender.send_image` 为命令入口；`common.py` 只提供 Sender 路径和报告写入；
 `device_config.json` 保存目标与超时；`test_sender.py`、`test_golden_trace.py` 不连接硬件、网络或采集器。
 离线编码对照使用 [AgentMing 的参考实现](reference/agentming/bleprobe.py)，原 MIT 许可证随文件保留。
 

@@ -8,9 +8,9 @@ import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from provider_registry import load_registry, enabled_ids
+from core.provider_registry import load_registry, enabled_ids
 
-ROOT = Path(__file__).resolve().parent
+from core.paths import ROOT
 PROVIDERS = ("codex", "deepseek", "joyagent", "volcengine_agent_plan")
 OPTIONAL_PROVIDERS = ("halion", "gpteam", "sheepapi")
 SOURCE_STATUSES = {

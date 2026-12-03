@@ -9,12 +9,12 @@ import subprocess
 import sys
 import uuid
 
-from dashboard_data import ROOT, PROVIDERS, OPTIONAL_PROVIDERS, atomic_json, fingerprint, iso_now, read_document
-from provider_registry import enabled_ids, load_registry
+from dashboard.dashboard_data import ROOT, PROVIDERS, OPTIONAL_PROVIDERS, atomic_json, fingerprint, iso_now, read_document
+from core.provider_registry import enabled_ids, load_registry
 
 
 def refresh_codex():
-    from codex_collection import query_codex
+    from collectors.codex_collection import query_codex
     def run(args, timeout):
         return subprocess.run([sys.executable,*map(str,args)],cwd=ROOT,capture_output=True,
             encoding="utf-8",errors="replace",timeout=timeout,
@@ -48,8 +48,8 @@ def ark_gate():
 
 def collect_existing(key):
     """Keep original query logic; verify identity and locks without restoring cookies."""
-    from collect_all import _collect_one
-    from runtime_checks import require_user_context
+    from collectors.collect_all import _collect_one
+    from core.runtime_checks import require_user_context
     require_user_context()
     # JoyAgent now owns its profile guard so manual-login and scheduled entry
     # points are equally protected; do not acquire its non-reentrant lock twice.
@@ -62,7 +62,7 @@ def main():
     args = parser.parse_args()
     if os.name == "nt":
         sys.stdout.reconfigure(encoding="utf-8")
-    from runtime_checks import require_user_context
+    from core.runtime_checks import require_user_context
     try:
         require_user_context()
     except RuntimeError as exc:

@@ -6,7 +6,7 @@ from renderer.calendar_utils import MONTHS
 from renderer.codex_title import credit_display
 from renderer.config import RenderConfig
 from renderer.formatting import local_time, money, number, percentage, points, visible
-from provider_registry import load_registry, load_display, displayed_ids
+from core.provider_registry import load_registry, load_display, displayed_ids
 from renderer.balance_rows import display_rows
 
 

@@ -132,7 +132,7 @@ def collect(*, interactive_login=False):
                   source="web_api", source_url=BALANCE_URL, auth_method="browser_session",
                   dashboard_verified=False, dashboard_balance=None, collected_at=iso_now())
     try:
-        from runtime_checks import require_user_context, require_decryptable_profile, require_profile_idle
+        from core.runtime_checks import require_user_context, require_decryptable_profile, require_profile_idle
         require_user_context()  # Wrong Windows identity must never open the login profile.
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -142,7 +142,7 @@ def collect(*, interactive_login=False):
         result.update(error_detail="Run Halion collection as the signed-in Windows user; profile was not opened")
         return result
     if not PROFILE_DIR.is_dir() and not interactive_login:
-        result.update(status=STATUS_AUTH_REQUIRED, error_detail="Run collect_all.py --halion-login and log in manually")
+        result.update(status=STATUS_AUTH_REQUIRED, error_detail="Run python -m collectors.collect_all --halion-login and log in manually")
         return result
     try:
         with profile_lock():

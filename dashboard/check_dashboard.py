@@ -5,9 +5,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from dashboard_data import ROOT, atomic_json, read_document, timestamp
+from dashboard.dashboard_data import ROOT, atomic_json, read_document, timestamp
 from renderer.formatting import money, number, percentage, points, visible
-from provider_registry import load_registry, load_display, displayed_ids
+from core.provider_registry import load_registry, load_display, displayed_ids
 from renderer.balance_rows import row_value
 
 

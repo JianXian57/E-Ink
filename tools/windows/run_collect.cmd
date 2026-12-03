@@ -2,7 +2,7 @@
 rem AI 额度看板 —— 一键采集（首次运行自动创建虚拟环境并安装依赖）
 chcp 65001 >nul
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
 if not exist ".venv\Scripts\python.exe" (
     echo [初始化] 首次运行，创建虚拟环境并安装依赖（含 Playwright Chromium，需几分钟）...
@@ -15,7 +15,7 @@ if not exist ".venv\Scripts\python.exe" (
     if errorlevel 1 goto :err
 )
 
-".venv\Scripts\python.exe" collect_all.py %*
+".venv\Scripts\python.exe" -m collectors.collect_all %*
 set EXITCODE=%ERRORLEVEL%
 echo.
 pause

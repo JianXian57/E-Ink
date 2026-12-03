@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from collectors.common import iso_now
-from runtime_checks import require_user_context, require_profile_idle, require_decryptable_profile
+from core.runtime_checks import require_user_context, require_profile_idle, require_decryptable_profile
 from collectors.halion_collector import profile_lock
 
 ORIGIN = "https://halion.asia"

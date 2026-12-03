@@ -7,10 +7,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock,patch
 
-from codex_errors import CodexQueryError,MARKER,classify_error,process_failure
-from codex_collection import query_codex
-import codex_quota_probe as probe
-from dashboard_data import atomic_json,normalize_provider,fingerprint
+from collectors.codex_errors import CodexQueryError,MARKER,classify_error,process_failure
+from collectors.codex_collection import query_codex
+from collectors import codex_quota_probe as probe
+from dashboard.dashboard_data import atomic_json,normalize_provider,fingerprint
 from tests.test_dashboard import FIXTURES,NOW
 from datetime import timedelta
 

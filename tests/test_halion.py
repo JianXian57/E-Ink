@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 from jsonschema import Draft202012Validator, FormatChecker
 from collectors import halion_collector as halion
-from dashboard_data import ROOT, merge_sources, normalize_provider
+from dashboard.dashboard_data import ROOT, merge_sources, normalize_provider
 from renderer.render_dashboard import render_dashboard
 from tests.test_dashboard import NOW, FIXTURES, snapshot_document
 
@@ -74,12 +74,12 @@ class HalionParsingTests(unittest.TestCase):
 
 class HalionBrowserTests(unittest.TestCase):
     def test_missing_profile_and_wrong_account_do_not_open_browser(self):
-        with TemporaryDirectory() as folder, patch.object(halion, "PROFILE_DIR", Path(folder) / "missing"), patch("runtime_checks.require_user_context"), patch("playwright.sync_api.sync_playwright") as browser:
+        with TemporaryDirectory() as folder, patch.object(halion, "PROFILE_DIR", Path(folder) / "missing"), patch("core.runtime_checks.require_user_context"), patch("playwright.sync_api.sync_playwright") as browser:
             result = halion.collect()
             self.assertEqual(result["status"], "auth_required")
             self.assertIsNone(result["available_balance"])
             browser.assert_not_called()
-        with patch("runtime_checks.require_user_context", side_effect=RuntimeError("wrong account")), patch("playwright.sync_api.sync_playwright") as browser:
+        with patch("core.runtime_checks.require_user_context", side_effect=RuntimeError("wrong account")), patch("playwright.sync_api.sync_playwright") as browser:
             result = halion.collect()
             self.assertEqual(result["status"], "error")
             browser.assert_not_called()
@@ -98,7 +98,7 @@ class HalionBrowserTests(unittest.TestCase):
         manager.__enter__ = Mock(return_value=SimpleNamespace(chromium=SimpleNamespace(launch_persistent_context=Mock(return_value=context))))
         manager.__exit__ = Mock(return_value=False)
         displayed = {"symbol": "$", "amount": "28.31" if verified else "0.00"}
-        with TemporaryDirectory() as folder, patch.object(halion, "PROFILE_DIR", Path(folder)), patch.object(halion, "QUERY_TIMEOUT_SECONDS", 0), patch.object(halion, "profile_lock", return_value=nullcontext()), patch("runtime_checks.require_user_context"), patch("runtime_checks.require_profile_idle"), patch("playwright.sync_api.sync_playwright", return_value=manager), patch.object(halion, "read_dom", return_value=displayed):
+        with TemporaryDirectory() as folder, patch.object(halion, "PROFILE_DIR", Path(folder)), patch.object(halion, "QUERY_TIMEOUT_SECONDS", 0), patch.object(halion, "profile_lock", return_value=nullcontext()), patch("core.runtime_checks.require_user_context"), patch("core.runtime_checks.require_profile_idle"), patch("playwright.sync_api.sync_playwright", return_value=manager), patch.object(halion, "read_dom", return_value=displayed):
             result = halion.collect()
         context.close.assert_called_once()
         context.request.get.assert_not_called()  # Reuse natural response, no duplicate wallet GET.
@@ -190,7 +190,7 @@ class HalionIntegrationTests(unittest.TestCase):
             self.assertTrue(a <= x <= z <= c and b <= y <= w <= d)
 
     def test_single_provider_batch_preserves_all_other_raw_platforms(self):
-        import collect_all
+        from collectors import collect_all
         with TemporaryDirectory() as folder:
             path = Path(folder) / "usage.json"
             original = json.loads((FIXTURES / "handoff_ai_usage.json").read_text(encoding="utf-8"))

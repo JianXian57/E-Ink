@@ -8,8 +8,8 @@ import unittest
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from codex_quota_probe import normalize, reset_credit_details
-from device_state import read_device_state, save_battery_observation
+from collectors.codex_quota_probe import normalize, reset_credit_details
+from dashboard.device_state import read_device_state, save_battery_observation
 from renderer.battery import battery_band
 from renderer.config import RenderConfig
 from renderer.drawing import Painter

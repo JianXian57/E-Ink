@@ -5,7 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parent
+from core.paths import ROOT
 CONFIG = ROOT / 'provider_config.json'
 DISPLAY = ROOT / 'display_config.json'
 

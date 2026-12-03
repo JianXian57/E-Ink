@@ -13,7 +13,7 @@ from unittest.mock import AsyncMock, patch
 
 from PIL import ImageChops
 
-from device_state import read_device_state, save_battery_observation
+from dashboard.device_state import read_device_state, save_battery_observation
 from renderer.config import RenderConfig
 from renderer.render_dashboard import render_dashboard
 from sender.ble_sender import load_config, send_image, single_send_permission
@@ -161,11 +161,11 @@ class SameConnectionTests(unittest.IsolatedAsyncioTestCase):
 class DashboardModeTests(unittest.TestCase):
     def test_rejected_display_fields_stop_before_sender_or_ble_connection(self):
         from sender.common import ROOT
-        import send_image as entry
+        from sender import send_image as entry
         for flags in ([],["--dashboard"]):
             with self.subTest(flags=flags), \
                  patch("sys.argv",["send_image.py",str(ROOT/"output/dashboard.png"),"--allow-once",*flags]), \
-                 patch("check_dashboard.validate_dashboard",return_value={"allowed":False}), \
+                 patch("dashboard.check_dashboard.validate_dashboard",return_value={"allowed":False}), \
                  patch.object(entry,"send_image",new_callable=AsyncMock) as send, redirect_stdout(io.StringIO()):
                 self.assertEqual(entry.main(),1)
             send.assert_not_called()

@@ -92,7 +92,7 @@ def iso_now() -> str:
 
 # ---- .env 加载 ----
 def load_env_file(path: Path | None = None) -> Path | None:
-    """加载 collect_all.py 同目录的 .env；真实环境变量优先，不被覆盖。"""
+    """加载 项目根目录的 .env；真实环境变量优先，不被覆盖。"""
     env_path = path or (PROJECT_ROOT / ".env")
     if not env_path.is_file():
         return None

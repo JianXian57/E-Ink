@@ -2,12 +2,12 @@
 """AI 额度看板 —— 统一数据采集入口。
 
 用法（Windows，建议在项目目录执行）：
-    python collect_all.py                        # 查询四个非 Codex 平台
-    python collect_all.py --provider deepseek    # 只查单平台（可重复传参）
-    python collect_all.py --provider deepseek --provider joyagent
-    python collect_all.py --joyagent-login       # JoyAgent 手动登录 + 查积分
-    python collect_all.py --halion-login         # Halion 手动登录 + 查钱包余额
-    python collect_all.py --output PATH          # 指定输出路径
+    python -m collectors.collect_all                        # 查询已启用的非 Codex 平台
+    python -m collectors.collect_all --provider deepseek    # 只查单平台（可重复传参）
+    python -m collectors.collect_all --provider deepseek --provider joyagent
+    python -m collectors.collect_all --joyagent-login       # JoyAgent 手动登录 + 查积分
+    python -m collectors.collect_all --halion-login         # Halion 手动登录 + 查钱包余额
+    python -m collectors.collect_all --output PATH          # 指定输出路径
 
 输出：data/ai_usage.json（统一 schema，采集层与展示模板彻底分离，见 README）。
 
@@ -24,14 +24,10 @@ import os
 import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
 from collectors import common  # noqa: E402
 from collectors import deepseek_collector, joyagent_collector, volcengine_collector  # noqa: E402
 from collectors import halion_collector
-from provider_registry import load_registry, enabled_ids, collect_registered
+from core.provider_registry import load_registry, enabled_ids, collect_registered
 
 PROVIDERS = tuple(key for key in load_registry() if key != 'codex')
 _PROVIDER_TYPES = {key: value['data_type'] for key, value in load_registry().items()}

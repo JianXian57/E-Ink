@@ -9,7 +9,7 @@ import unittest
 from jsonschema import Draft202012Validator, FormatChecker
 from PIL import Image
 
-from dashboard_data import ROOT, PROVIDERS, atomic_json, fingerprint, merge_sources, normalize_provider, timestamp
+from dashboard.dashboard_data import ROOT, PROVIDERS, atomic_json, fingerprint, merge_sources, normalize_provider, timestamp
 from renderer.calendar_utils import month_rows
 from renderer.config import RenderConfig
 from renderer.formatting import local_time, money, percentage, points
@@ -22,7 +22,7 @@ NOW = datetime.fromisoformat("2026-11-04T17:16:35+08:00")
 
 def snapshot_document():
     # ONLY this offline historical-layout preview extends freshness to 72h.
-    from provider_registry import load_registry
+    from core.provider_registry import load_registry
     registry = {k:{**v, 'enabled':True} for k,v in load_registry().items()
                 if k in {'codex','deepseek','joyagent','volcengine_agent_plan'}}
     return merge_sources(FIXTURES / "handoff_codex_quota.json", FIXTURES / "handoff_ai_usage.json",
@@ -83,7 +83,7 @@ class DashboardTests(unittest.TestCase):
 
     def test_browser_query_does_not_copy_or_restore_existing_profile(self):
         from unittest.mock import patch
-        from refresh_data import collect_existing
+        from collectors.refresh_data import collect_existing
         with tempfile.TemporaryDirectory() as temporary:
             profile = Path(temporary) / "profile"
             profile.mkdir()
@@ -91,28 +91,28 @@ class DashboardTests(unittest.TestCase):
             state.write_text("existing_login", encoding="utf-8")
 
             with patch("collectors.joyagent_collector.get_profile_dir", return_value=str(profile)), \
-                 patch("runtime_checks.require_user_context"), \
-                 patch("runtime_checks.require_decryptable_profile"), \
-                 patch("runtime_checks.require_profile_idle"), \
-                 patch("collect_all._collect_one", return_value={"status": "error"}), \
+                 patch("core.runtime_checks.require_user_context"), \
+                 patch("core.runtime_checks.require_decryptable_profile"), \
+                 patch("core.runtime_checks.require_profile_idle"), \
+                 patch("collectors.collect_all._collect_one", return_value={"status": "error"}), \
                  patch("shutil.copytree", side_effect=AssertionError("Profile copying is forbidden")):
                 self.assertEqual(collect_existing("joyagent")["status"], "error")
             self.assertEqual(state.read_text(encoding="utf-8"), "existing_login")
 
     def test_wrong_windows_identity_stops_refresh_before_query(self):
         from unittest.mock import patch
-        from refresh_data import main
-        with patch("runtime_checks.windows_username", return_value="CodexSandboxOffline"), \
+        from collectors.refresh_data import main
+        with patch("core.runtime_checks.windows_username", return_value="CodexSandboxOffline"), \
              patch("sys.argv", ["refresh_data.py", "--provider", "codex"]), \
-             patch("refresh_data.refresh_codex", side_effect=AssertionError("Must not query from the wrong account")):
+             patch("collectors.refresh_data.refresh_codex", side_effect=AssertionError("Must not query from the wrong account")):
             self.assertEqual(main(), 2)
 
     def test_browser_guard_failure_does_not_start_collector(self):
         from unittest.mock import patch
         from collectors.joyagent_collector import collect
-        with patch("runtime_checks.require_user_context"), \
-             patch("runtime_checks.require_decryptable_profile", side_effect=RuntimeError("Cannot decrypt profile")), \
-             patch("joyagent_session.record_guard_failure"), \
+        with patch("core.runtime_checks.require_user_context"), \
+             patch("core.runtime_checks.require_decryptable_profile", side_effect=RuntimeError("Cannot decrypt profile")), \
+             patch("collectors.joyagent_session.record_guard_failure"), \
              patch("collectors.joyagent_collector._collect_guarded", side_effect=AssertionError("Browser must not start")):
             self.assertEqual(collect()["status"], "error")
 

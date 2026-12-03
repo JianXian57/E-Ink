@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 from .volcengine_collector import find_arkcli
-from runtime_checks import require_user_context
+from core.runtime_checks import require_user_context
 
 
 def json_objects(text):

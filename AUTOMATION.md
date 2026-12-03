@@ -11,10 +11,10 @@
 
 | 操作 | 命令 | 双击入口 |
 |---|---|---|
-| 正常检查 | `.venv\Scripts\python.exe automation.py --once` | `update_once.cmd` |
-| 强制刷新 | `.venv\Scripts\python.exe automation.py --force` | `force_update.cmd` |
-| 仅预览 | `.venv\Scripts\python.exe automation.py --dry-run` | `preview_update.cmd` |
-| 最近结果 | `.venv\Scripts\python.exe automation.py --status` | 查看下方JSON/日志 |
+| 正常检查 | `.venv\Scripts\python.exe automation.py --once` | `dashboard.cmd once` |
+| 强制刷新 | `.venv\Scripts\python.exe automation.py --force` | `dashboard.cmd force` |
+| 仅预览 | `.venv\Scripts\python.exe automation.py --dry-run` | `dashboard.cmd preview` |
+| 最近结果 | `.venv\Scripts\python.exe automation.py --status` | `dashboard.cmd status` |
 
 每次正常/预览调用都查询五个平台。30分钟查询周期由任务计划控制，调度器不以“采集结束时间”再次限流，
 避免40秒采集耗时导致每隔一次定时触发被误跳过。强制模式绕过变化阈值和防抖，仍受单实例锁、认证、
@@ -67,8 +67,9 @@ JSON和PNG用同目录临时文件+原子替换。完整成功后才提交独立
 状态与记录：
 
 - `data/automation/state.json`：最后查询时间、发送尝试、成功传图时间、决策和最近成功摘要。
-- `data/automation/snapshots/`：成功传图使用的标准数据、订阅信息、摘要与图片哈希。
-- `output/automation/snapshots/`：实际发送过的 PNG，每轮自动清理超过 24 小时的历史图。当前看板 `output/dashboard.png` 和数据快照不受影响。
+- `data/automation/snapshots/`：保留最近 24 小时的传图数据快照，以及最近一次成功传图的独立记录。
+- `data/automation/snapshot_archive/YYYY-MM.jsonl`：每轮将更早的数据按运行月份归档，每行保存运行 ID、原文件修改时间和完整快照。写入后读取校验，再清理散文件。已有同 ID 记录会校验内容，归档失败时保留对应源文件。
+- `output/automation/snapshots/`：实际发送过的 PNG，每轮自动清理超过 24 小时的历史图。当前看板 `output/dashboard.png` 独立保留。
 - `output/automation/last_run.json`：最近完成一轮的状态、各平台真实采集时间、警告、原因和BLE结果。
 - `output/automation/automation.log`：JSON行日志，单文件1MiB、保留3份轮转。
 - `output/automation/lock_skip.json`：并发拦截记录。
