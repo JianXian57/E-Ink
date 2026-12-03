@@ -1,0 +1,84 @@
+{
+  "providers": {
+    "codex": {
+      "enabled": true,
+      "collector": "codex_app_server",
+      "query_interval_minutes": 30,
+      "data_type": "subscription_quota",
+      "auth_ref": "existing_codex_login",
+      "unit": "percent",
+      "cache_ttl_minutes": 360,
+      "important_change": "10"
+    },
+    "deepseek": {
+      "enabled": true,
+      "collector": "collectors.deepseek_collector",
+      "query_interval_minutes": 30,
+      "data_type": "balance",
+      "auth_ref": "env:DEEPSEEK_API_KEY",
+      "unit": "response_currency",
+      "cache_ttl_minutes": 360,
+      "important_change": "1.00"
+    },
+    "joyagent": {
+      "enabled": false,
+      "collector": "collectors.joyagent_collector",
+      "query_interval_minutes": 30,
+      "data_type": "points",
+      "auth_ref": "existing_joyagent_profile",
+      "unit": "points",
+      "cache_ttl_minutes": 360,
+      "important_change": "1000"
+    },
+    "volcengine_agent_plan": {
+      "enabled": false,
+      "collector": "collectors.volcengine_collector",
+      "query_interval_minutes": 30,
+      "data_type": "subscription_quota",
+      "auth_ref": "existing_arkcli_sso",
+      "unit": "percent",
+      "cache_ttl_minutes": 360,
+      "important_change": "10"
+    },
+    "halion": {
+      "enabled": true,
+      "collector": "collectors.halion_collector",
+      "query_interval_minutes": 30,
+      "data_type": "balance",
+      "auth_ref": "existing_halion_profile",
+      "unit": "response_currency",
+      "cache_ttl_minutes": 360,
+      "important_change": "1.00"
+    },
+    "gpteam": {
+      "enabled": true,
+      "collector": "collectors.gpteam_collector",
+      "query_interval_minutes": 30,
+      "data_type": "account_value",
+      "auth_ref": "env:GPTEAM_API_KEY",
+      "unit": "response_unit",
+      "cache_ttl_minutes": 360,
+      "important_change": "1.00"
+    },
+    "sheepapi": {
+      "enabled": false,
+      "collector": "collectors.sheepapi_collector",
+      "query_interval_minutes": 30,
+      "data_type": "account_value",
+      "auth_ref": "env:SHEEPAPI_API_KEY",
+      "unit": "response_unit",
+      "cache_ttl_minutes": 360,
+      "important_change": "1.00"
+    },
+    "codekey": {
+      "enabled": true,
+      "collector": "collectors.codekey_collector",
+      "query_interval_minutes": 30,
+      "data_type": "account_value",
+      "auth_ref": "env:CODEKEY_API_KEY",
+      "unit": "response_unit",
+      "cache_ttl_minutes": 360,
+      "important_change": "1.00"
+    }
+  }
+}

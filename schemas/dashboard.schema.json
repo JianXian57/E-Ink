@@ -1,0 +1,1050 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI quota dashboard data v1",
+  "description": "Percentages are numbers; money, points and absolute quota values are decimal strings. All time strings require offsets. data_updated_at is only the upstream-reported update time.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0.0",
+        "1.1.0",
+        "1.2.0"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dashboard_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "providers": {
+      "type": "object",
+      "properties": {
+        "codex": {
+          "$ref": "#/$defs/codex"
+        },
+        "deepseek": {
+          "$ref": "#/$defs/deepseek"
+        },
+        "joyagent": {
+          "$ref": "#/$defs/joyagent"
+        },
+        "volcengine_agent_plan": {
+          "$ref": "#/$defs/volcengine_agent_plan"
+        },
+        "halion": {
+          "$ref": "#/$defs/halion"
+        }
+      },
+      "required": [],
+      "additionalProperties": {
+        "$ref": "#/$defs/account_value"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "generated_at",
+    "dashboard_updated_at",
+    "providers"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "period": {
+      "type": "object",
+      "properties": {
+        "remaining_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "used_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "used": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "total": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "reset_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "remaining_percent",
+        "used_percent",
+        "used",
+        "total",
+        "reset_at"
+      ],
+      "additionalProperties": false
+    },
+    "codex": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial",
+            "stale"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_successful_collection_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "data_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "collector_reported",
+            "attempt_record",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            null,
+            "query_failed",
+            "authentication_required",
+            "cli_state_migration_blocked",
+            "dependency_missing",
+            "configuration_missing",
+            "collector_error",
+            "network_access_denied"
+          ]
+        },
+        "periods": {
+          "type": "object",
+          "properties": {
+            "5h": {
+              "$ref": "#/$defs/period"
+            },
+            "weekly": {
+              "$ref": "#/$defs/period"
+            }
+          },
+          "required": [
+            "5h",
+            "weekly"
+          ],
+          "additionalProperties": false
+        },
+        "reset_credits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reset_credit_details": {
+          "$ref": "#/$defs/reset_credit_details"
+        }
+      },
+      "required": [
+        "status",
+        "source_status",
+        "collected_at",
+        "last_successful_collection_at",
+        "data_updated_at",
+        "timestamp_basis",
+        "freshness",
+        "error_code",
+        "periods",
+        "reset_credits"
+      ],
+      "additionalProperties": false
+    },
+    "deepseek": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial",
+            "stale"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_successful_collection_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "data_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "collector_reported",
+            "attempt_record",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            null,
+            "query_failed",
+            "authentication_required",
+            "cli_state_migration_blocked",
+            "dependency_missing",
+            "configuration_missing",
+            "collector_error",
+            "network_access_denied"
+          ]
+        },
+        "currency": {
+          "enum": [
+            null,
+            "CNY",
+            "USD"
+          ]
+        },
+        "is_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "total_balance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "granted_balance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "topped_up_balance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "available_balance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        }
+      },
+      "required": [
+        "status",
+        "source_status",
+        "collected_at",
+        "last_successful_collection_at",
+        "data_updated_at",
+        "timestamp_basis",
+        "freshness",
+        "error_code",
+        "currency",
+        "is_available",
+        "total_balance",
+        "granted_balance",
+        "topped_up_balance",
+        "available_balance"
+      ],
+      "additionalProperties": false
+    },
+    "joyagent": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial",
+            "stale"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_successful_collection_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "data_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "collector_reported",
+            "attempt_record",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            null,
+            "query_failed",
+            "authentication_required",
+            "cli_state_migration_blocked",
+            "dependency_missing",
+            "configuration_missing",
+            "collector_error",
+            "network_access_denied"
+          ]
+        },
+        "available_points": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "unit": {
+          "const": "points"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expirations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "points": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "points",
+              "expires_at"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "source_status",
+        "collected_at",
+        "last_successful_collection_at",
+        "data_updated_at",
+        "timestamp_basis",
+        "freshness",
+        "error_code",
+        "available_points",
+        "unit",
+        "expires_at",
+        "expirations"
+      ],
+      "additionalProperties": false
+    },
+    "volcengine_agent_plan": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial",
+            "stale"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_successful_collection_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "data_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "collector_reported",
+            "attempt_record",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            null,
+            "query_failed",
+            "authentication_required",
+            "cli_state_migration_blocked",
+            "dependency_missing",
+            "configuration_missing",
+            "collector_error",
+            "network_access_denied"
+          ]
+        },
+        "periods": {
+          "type": "object",
+          "properties": {
+            "5h": {
+              "$ref": "#/$defs/period"
+            },
+            "weekly": {
+              "$ref": "#/$defs/period"
+            },
+            "monthly": {
+              "$ref": "#/$defs/period"
+            }
+          },
+          "required": [
+            "5h",
+            "weekly",
+            "monthly"
+          ],
+          "additionalProperties": false
+        },
+        "tier": {
+          "enum": [
+            null,
+            "lite",
+            "pro",
+            "small",
+            "medium",
+            "large",
+            "max"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "source_status",
+        "collected_at",
+        "last_successful_collection_at",
+        "data_updated_at",
+        "timestamp_basis",
+        "freshness",
+        "error_code",
+        "periods",
+        "tier"
+      ],
+      "additionalProperties": false
+    },
+    "halion": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial",
+            "stale"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_successful_collection_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "data_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "collector_reported",
+            "attempt_record",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            null,
+            "query_failed",
+            "authentication_required",
+            "cli_state_migration_blocked",
+            "dependency_missing",
+            "configuration_missing",
+            "collector_error",
+            "network_access_denied"
+          ]
+        },
+        "type": {
+          "const": "balance"
+        },
+        "available_balance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "source": {
+          "enum": [
+            null,
+            "web_api"
+          ]
+        },
+        "balance_kind": {
+          "enum": [
+            null,
+            "account_wallet"
+          ]
+        },
+        "currency_source": {
+          "enum": [
+            null,
+            "api",
+            "verified_frontend_wallet_contract"
+          ]
+        },
+        "dashboard_verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "source_status",
+        "collected_at",
+        "last_successful_collection_at",
+        "data_updated_at",
+        "timestamp_basis",
+        "freshness",
+        "error_code",
+        "type",
+        "available_balance",
+        "currency",
+        "source",
+        "balance_kind",
+        "currency_source",
+        "dashboard_verified"
+      ],
+      "additionalProperties": false
+    },
+    "reset_credit_details": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "count_only",
+            "unavailable",
+            "invalid_data",
+            "no_available_credits",
+            "expiry_unavailable"
+          ]
+        },
+        "details_returned": {
+          "type": "boolean"
+        },
+        "returned_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "available_details_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "list_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "all_expirations_known": {
+          "type": "boolean"
+        },
+        "earliest_expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expirations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "expires_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "expires_at"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "details_returned",
+        "returned_count",
+        "available_details_count",
+        "list_complete",
+        "all_expirations_known",
+        "earliest_expires_at",
+        "expirations"
+      ],
+      "additionalProperties": false
+    },
+    "account_value": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial",
+            "stale"
+          ]
+        },
+        "source_status": {
+          "enum": [
+            "ok",
+            "unknown",
+            "error",
+            "auth_required",
+            "not_installed",
+            "not_subscribed",
+            "not_configured",
+            "unavailable",
+            "invalid_data",
+            "missing",
+            "partial"
+          ]
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_successful_collection_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "data_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_basis": {
+          "enum": [
+            "collector_reported",
+            "attempt_record",
+            "unknown"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "fresh",
+            "stale",
+            "unknown"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            null,
+            "query_failed",
+            "authentication_required",
+            "cli_state_migration_blocked",
+            "dependency_missing",
+            "configuration_missing",
+            "collector_error",
+            "network_access_denied"
+          ]
+        },
+        "type": {
+          "const": "account_value"
+        },
+        "available_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:[A-Z]{3}|credits?|points?|tokens?|额度)$"
+        },
+        "source": {
+          "enum": [
+            "readonly_api",
+            null
+          ]
+        },
+        "value_kind": {
+          "enum": [
+            "account_wallet",
+            "key_quota",
+            "subscription_quota",
+            "spendable_quota",
+            null
+          ]
+        },
+        "unlimited": {
+          "type": "boolean"
+        },
+        "dashboard_verified": {
+          "type": "boolean"
+        },
+        "display_period": {
+          "enum": [
+            "daily",
+            "weekly",
+            "monthly",
+            null
+          ]
+        },
+        "windows": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "used": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+              },
+              "total": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+              },
+              "remaining": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+              }
+            },
+            "required": [
+              "used",
+              "total",
+              "remaining"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "source_status",
+        "collected_at",
+        "last_successful_collection_at",
+        "data_updated_at",
+        "timestamp_basis",
+        "freshness",
+        "error_code",
+        "type",
+        "available_value",
+        "unit",
+        "source",
+        "value_kind",
+        "unlimited",
+        "dashboard_verified",
+        "display_period",
+        "windows"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "api_balance": {
+      "panel": "api",
+      "title": "API余额",
+      "label_size": "api_label",
+      "value_size": "api_value",
+      "label_width": 108,
+      "rows": [
+        {
+          "provider": "deepseek",
+          "label": "DeepSeek",
+          "format": "money",
+          "decimals": 2,
+          "unit": "source",
+          "placeholder": "--"
+        },
+        {
+          "label": "API 2",
+          "placeholder": "--"
+        },
+        {
+          "label": "API 3",
+          "placeholder": "--"
+        },
+        {
+          "label": "API 4",
+          "placeholder": "--"
+        }
+      ]
+    },
+    "claude_sources": {
+      "panel": "volcengine",
+      "title": "Claude源",
+      "label_size": "label",
+      "value_size": "value",
+      "label_width": 75,
+      "rows": [
+        {
+          "provider": "gpteam",
+          "label": "GPTeam",
+          "format": "auto",
+          "decimals": 2,
+          "unit": "source",
+          "placeholder": "--"
+        },
+        {
+          "provider": "halion",
+          "label": "Halion",
+          "format": "money",
+          "decimals": 2,
+          "unit": "CNY",
+          "placeholder": "--"
+        },
+        {
+          "provider": "codekey",
+          "label": "CodeKey",
+          "format": "auto",
+          "decimals": 2,
+          "unit": "source",
+          "placeholder": "--"
+        }
+      ]
+    }
+  }
+}

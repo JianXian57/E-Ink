@@ -1,0 +1,30 @@
+[
+  {
+    "repo": "AgentMing/zkc42v-ai-usage",
+    "commit": "27c31bf22cbe3cfe387101bd7fcb1834423a406c",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/AgentMing/zkc42v-ai-usage/27c31bf22cbe3cfe387101bd7fcb1834423a406c/README.md",
+    "sha256": "8450517533a030b1a1b5e3fce2f8dc16f7265f8d30eff083e2ae3ba67bb0c179"
+  },
+  {
+    "repo": "AgentMing/zkc42v-ai-usage",
+    "commit": "27c31bf22cbe3cfe387101bd7fcb1834423a406c",
+    "path": "bleprobe.py",
+    "url": "https://raw.githubusercontent.com/AgentMing/zkc42v-ai-usage/27c31bf22cbe3cfe387101bd7fcb1834423a406c/bleprobe.py",
+    "sha256": "a0a7ace078afc5177fb952165a66b910d0b02383e742724007c233c3dc32e8a6"
+  },
+  {
+    "repo": "AgentMing/zkc42v-ai-usage",
+    "commit": "27c31bf22cbe3cfe387101bd7fcb1834423a406c",
+    "path": "mac/BLEProbe.swift",
+    "url": "https://raw.githubusercontent.com/AgentMing/zkc42v-ai-usage/27c31bf22cbe3cfe387101bd7fcb1834423a406c/mac/BLEProbe.swift",
+    "sha256": "73a65be9784fe28738554ea0857b7ab60aac1dd2fd4ccb664a7e083e6a768b8f"
+  },
+  {
+    "repo": "AgentMing/zkc42v-ai-usage",
+    "commit": "27c31bf22cbe3cfe387101bd7fcb1834423a406c",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/AgentMing/zkc42v-ai-usage/27c31bf22cbe3cfe387101bd7fcb1834423a406c/LICENSE",
+    "sha256": "176e5ebc0516dbe748a0a6f36324ab63599ef0eb2c54de964374cf2ea3c397be"
+  }
+]

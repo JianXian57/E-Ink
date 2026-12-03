@@ -1,0 +1,39 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.zip
+*.lock
+
+# Local accounts, generated data, images, task state and device binding.
+/data/
+/output/
+/codex_quota.json
+/sender/device_config.json
+/JOYAGENT_LOGIN_REQUIRED.txt
+
+# Historical setup records and original captures remain local.
+/docs/
+/prompt/
+/DASHBOARD.md
+/DELIVERY.md
+/HALION.md
+/HANDOFF.md
+/INCREMENTAL.md
+/RECOVERY.md
+/SUBSCRIPTIONS.md
+/cleanup_after_handoff.cmd
+/handoff_checksums.json
+/sender/browser/
+/sender/protocol_evidence.md
+/sender/slot_failure_analysis.md
+/sender/fixtures/
+
+# Keep the pinned MIT-licensed reference used by offline encoder tests.
+/sender/reference/*
+!/sender/reference/agentming/
+/sender/reference/agentming/*
+!/sender/reference/agentming/bleprobe.py
+!/sender/reference/agentming/LICENSE
+!/sender/reference/agentming/manifest.json

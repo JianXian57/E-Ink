@@ -1,0 +1,17 @@
+{
+  "task_name": "AI-Eink-Dashboard",
+  "query_interval_minutes": 30,
+  "minimum_refresh_minutes": 120,
+  "debounce_seconds": 300,
+  "login_delay_seconds": 60,
+  "quota_change_percentage_points": 10,
+  "balance_change_absolute": {
+    "deepseek": "1.00",
+    "halion": "1.00",
+    "joyagent": "1000"
+  },
+  "scan_timeout_seconds": 120,
+  "send_retries": 0,
+  "refresh_observation_seconds": 0,
+  "collector_timeout_seconds": 240
+}

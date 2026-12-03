@@ -1,0 +1,63 @@
+{
+  "collected_at": "2026-11-04T17:16:35+08:00",
+  "providers": {
+    "deepseek": {
+      "type": "balance",
+      "status": "ok",
+      "updated_at": "2026-11-03T00:40:41+08:00",
+      "error_detail": null,
+      "currency": "CNY",
+      "total_balance": "12.34",
+      "granted_balance": "0.00",
+      "topped_up_balance": "12.34",
+      "is_available": true
+    },
+    "volcengine_agent_plan": {
+      "type": "subscription_quota",
+      "status": "ok",
+      "updated_at": "2026-11-04T17:16:35+08:00",
+      "error_detail": null,
+      "tier": "small",
+      "periods": [
+        {
+          "label": "5h",
+          "used": 480.125,
+          "total": 2000,
+          "used_percent": 24.00625,
+          "remaining_percent": 76.0,
+          "reset_at": "2026-11-04T22:05:04+08:00"
+        },
+        {
+          "label": "weekly",
+          "used": 1750.125,
+          "total": 7000,
+          "used_percent": 25.001785714,
+          "remaining_percent": 75.0,
+          "reset_at": "2026-11-09T00:00:00+08:00"
+        },
+        {
+          "label": "monthly",
+          "used": 6500.25,
+          "total": 20000,
+          "used_percent": 32.50125,
+          "remaining_percent": 67.5,
+          "reset_at": "2026-11-14T23:59:59+08:00"
+        }
+      ]
+    },
+    "joyagent": {
+      "type": "points",
+      "status": "ok",
+      "updated_at": "2026-11-03T00:40:29+08:00",
+      "error_detail": null,
+      "remaining_points": 123456.7,
+      "expiring_points": [
+        {
+          "points": 123456.7,
+          "expire_at": "2027-08-19T23:59:59+08:00"
+        }
+      ],
+      "source": "api"
+    }
+  }
+}

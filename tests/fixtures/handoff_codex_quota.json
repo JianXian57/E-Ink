@@ -1,0 +1,31 @@
+{
+  "source": "codex_app_server",
+  "collected_at_local": "2026-11-02T19:27:23+08:00",
+  "limits": [
+    {
+      "bucket_id": "codex",
+      "bucket_name": null,
+      "window_role": "primary",
+      "window": "5 小时",
+      "window_minutes": 300,
+      "used_percent": 100.0,
+      "remaining_percent": 0.0,
+      "resets_at_local": "2026-11-02T21:05:48+08:00",
+      "resets_at_unix": 1793624748,
+      "limit_reached_type": "rate_limit_reached"
+    },
+    {
+      "bucket_id": "codex",
+      "bucket_name": null,
+      "window_role": "secondary",
+      "window": "每周",
+      "window_minutes": 10080,
+      "used_percent": 69.0,
+      "remaining_percent": 31.0,
+      "resets_at_local": "2026-11-05T21:39:37+08:00",
+      "resets_at_unix": 1793885977,
+      "limit_reached_type": "rate_limit_reached"
+    }
+  ],
+  "earned_reset_credits_available": 3
+}

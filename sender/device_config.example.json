@@ -1,0 +1,16 @@
+{
+  "device_name": "",
+  "device_address": "",
+  "protocol": "epdiy-gr5513-golden-v1",
+  "firmware": "v1.10-gr5513",
+  "expected_driver_id": "16",
+  "width": 400,
+  "height": 300,
+  "scan_timeout": 120,
+  "connect_timeout": 25,
+  "operation_timeout": 10,
+  "initialization_timeout": 12,
+  "connect_retries": 0,
+  "refresh_observation_seconds": 30,
+  "write_enabled": false
+}
