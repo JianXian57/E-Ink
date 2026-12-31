@@ -14,15 +14,9 @@ __pycache__/
 /JOYAGENT_LOGIN_REQUIRED.txt
 
 # Historical setup records and original captures remain local.
-/docs/
+/docs/*
+!/docs/automation.md
 /prompt/
-/DASHBOARD.md
-/DELIVERY.md
-/HALION.md
-/HANDOFF.md
-/INCREMENTAL.md
-/RECOVERY.md
-/SUBSCRIPTIONS.md
 /tools/windows/cleanup_after_handoff.cmd.txt
 /handoff_checksums.json
 /sender/browser/

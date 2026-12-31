@@ -47,7 +47,7 @@ Copy-Item config.example.env .env
 .\.venv\Scripts\python.exe -m sender.send_image output/dashboard.png --allow-once
 ```
 
-定时更新、任务管理和日志见 [Windows 自动更新](AUTOMATION.md)。设备协议和本地测试见 [BLE 发送](sender/README.md)。
+定时更新、任务管理和日志见 [Windows 自动更新](docs/automation.md)。设备协议和本地测试见 [BLE 发送](sender/README.md)。
 
 ## 目录结构
 
