@@ -75,6 +75,10 @@ Copy-Item config.example.env .env
 
 常规测试使用合成数据与模拟蓝牙。可选的实机记录回放需要本机保留原始测试图片和脱敏通信记录，在干净克隆中会自动跳过。安装后的 `.env`、设备地址、登录资料、实际数据、生成图片和任务日志均由 Git 忽略。
 
+## 感谢
+
+感谢项目写作者：GPT-6.2 Sol High。
+
 ## 许可证
 
 E-Ink 采用 [MIT 许可证](LICENSE)。随项目附带的 AgentMing 参考代码保留其[原许可证](sender/reference/agentming/LICENSE)。
