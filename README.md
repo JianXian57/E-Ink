@@ -77,7 +77,7 @@ Copy-Item config.example.env .env
 
 ## 感谢
 
-感谢项目写作者：GPT-6.2 Sol High。
+感谢项目协作者：GPT-6.2 Sol High。
 
 ## 许可证
 
