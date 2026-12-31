@@ -16,6 +16,7 @@ __pycache__/
 # Historical setup records and original captures remain local.
 /docs/*
 !/docs/automation.md
+!/docs/dashboard-example.png
 /prompt/
 /tools/windows/cleanup_after_handoff.cmd.txt
 /handoff_checksums.json

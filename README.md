@@ -1,25 +1,34 @@
 # E-Ink 电子水墨屏
 
-对于商超常见的电子标签，重烧录后可做自定义电子水墨屏。本项目针对 XX型号水墨屏 提供了一套 生成图片、通过蓝牙、定期向水墨屏进行推送的机制，让水墨屏变更为一个AI额度的看板。
+对于商超常见的电子标签，重烧录后可做自定义电子水墨屏。本项目针对 **4.2 英寸、400×300 黑白红三色 BLE 电子价签**（实测屏幕驱动为 SSD1683，编号 `0x16`，固件为 `v1.10-gr5513`） 提供了一套 生成图片、通过蓝牙、定期向水墨屏进行推送的机制，让水墨屏变更为一个AI额度的看板。
 
 目前看板设计如图所示：
-看板图
+
+![E-Ink 项目生成的 400×300 黑白红看板示例](docs/dashboard-example.png)
+
+示例图中的额度和余额均为演示值。
 
 E-Ink 在 Windows 上定期查询 AI 额度和 API 余额，渲染为 400×300 黑白红 PNG，并可通过蓝牙更新已绑定的三色墨水屏。只生成图片时无需连接设备。
 
-| 默认数据源 | 本地认证方式 |
+| 本文介绍的数据源 | 本地认证方式 |
 | --- | --- |
 | Codex | 已登录的 Codex CLI |
 | DeepSeek | `DEEPSEEK_API_KEY` |
-| GPTeam | `GPTEAM_API_KEY` |
-| Halion | 独立 Chrome 登录状态 |
-| CodeKey | `CODEKEY_API_KEY` |
 
-在 `provider_config.json` 中启用或停用来源，在 `display_config.json` 中调整名称和展示位置。JoyAgent、火山引擎 Agent Plan 和 SheepAPI 默认停用。
+图片目前设计从上至下、从左至右分块如下：
++ 顶部：日期、最后更新时间、电池电量（来源于电压）
++ API余额：展示 DeepSeek API 余额，可自行添加数据源
++ 日历
++ Codex：标题栏显示剩余重置卡数量，以及最旧重置卡过期时间（快过期那张）；左栏是剩余5h额度以及刷新的时间，右栏是周额度以及刷新的时间。【适用于ChatGPT Plus套餐】
++ 自定义栏：一个自定义栏，可以存放一些内容
+
+基于本项目，借助 AI 助手您可以自己设计自己想要的格式。主要逻辑已经写好。
+
+在 `provider_config.json` 中启用或停用来源，在 `display_config.json` 中调整名称和展示位置。如果只需要本文介绍的两项数据，可只启用 `codex` 和 `deepseek`。
 
 ## Windows 安装
 
-需要 Windows 10/11、Python 3.10+、微软雅黑 Bold 与 Arial Bold。Halion 需要本机安装 Chrome。
+需要 Windows 10/11、Python 3.10+、微软雅黑 Bold 与 Arial Bold。
 
 ```powershell
 python -m venv .venv
@@ -27,11 +36,7 @@ python -m venv .venv
 Copy-Item config.example.env .env
 ```
 
-在 `.env` 填入启用来源的密钥。Codex 先用 CLI 登录。Halion 首次运行下列命令，在打开的独立 Chrome 窗口里手动完成登录：
-
-```powershell
-.\.venv\Scripts\python.exe -m collectors.collect_all --halion-login
-```
+在 `.env` 中填写 `DEEPSEEK_API_KEY`。Codex 额度查询复用已登录的 Codex CLI。
 
 ## 运行
 

@@ -16,7 +16,7 @@
 | 仅预览 | `.venv\Scripts\python.exe automation.py --dry-run` | `dashboard.cmd preview` |
 | 最近结果 | `.venv\Scripts\python.exe automation.py --status` | `dashboard.cmd status` |
 
-每次正常/预览调用都查询五个平台。30分钟查询周期由任务计划控制，调度器不以“采集结束时间”再次限流，
+正常检查和预览会查询已启用的数据源。30分钟查询周期由任务计划控制，调度器不以“采集结束时间”再次限流，
 避免40秒采集耗时导致每隔一次定时触发被误跳过。强制模式绕过变化阈值和防抖，仍受单实例锁、认证、
 新鲜度、关键字段、设备身份和BLE协议校验保护。预览不调用Sender、不更改成功上屏记录。
 
@@ -60,7 +60,6 @@ ExecutionPolicy Bypass仅作用于这次进程，不修改系统策略。
 仍调用原有Collector。Codex使用原探针代码、仅将输出暂存后原子发布；其他平台复用refresh_data入口。
 各平台独立执行一遍，失败不阻止其他查询。失败时保留原成功原始缓存，但collection_attempts保留当前失败
 状态和真实时间。单平台缺失可显示占位符，关键安全检查失败或没有可用展示数据时保留屏幕。
-火山 `partial` 仍按模板实际字段检查，缺失used/reset_at可以放行，警告保留。
 JSON和PNG用同目录临时文件+原子替换。完整成功后才提交独立快照及状态；失败不覆盖之前上屏记录。
 不记录子进程原始stdout/stderr，不记录Key/Cookie/Token。故障日志保留阶段、退出状态和异常类型。
 
